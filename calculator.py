@@ -1,5 +1,6 @@
 from basic_ops import add, subtract, multiply, divide
 from advanced_ops import power, square_root, percentage, modulus
+from scientific_ops import sine, cosine, tangent, log10, natural_log, factorial
 
 OPERATIONS = {
     "1": ("Add", add, 2),
@@ -10,6 +11,12 @@ OPERATIONS = {
     "6": ("Square root", square_root, 1),
     "7": ("Percentage (second % of first)", percentage, 2),
     "8": ("Modulus", modulus, 2),
+    "9": ("Sine (degrees)", sine, 1),
+    "10": ("Cosine (degrees)", cosine, 1),
+    "11": ("Tangent (degrees)", tangent, 1),
+    "12": ("Log base 10", log10, 1),
+    "13": ("Natural log", natural_log, 1),
+    "14": ("Factorial", factorial, 1),
 }
 
 
