@@ -1,10 +1,15 @@
 from basic_ops import add, subtract, multiply, divide
+from advanced_ops import power, square_root, percentage, modulus
 
 OPERATIONS = {
-    "1": ("Add", add),
-    "2": ("Subtract", subtract),
-    "3": ("Multiply", multiply),
-    "4": ("Divide", divide),
+    "1": ("Add", add, 2),
+    "2": ("Subtract", subtract, 2),
+    "3": ("Multiply", multiply, 2),
+    "4": ("Divide", divide, 2),
+    "5": ("Power", power, 2),
+    "6": ("Square root", square_root, 1),
+    "7": ("Percentage (second % of first)", percentage, 2),
+    "8": ("Modulus", modulus, 2),
 }
 
 
@@ -19,7 +24,7 @@ def get_number(prompt):
 def main():
     while True:
         print("\n=== Python Calculator ===")
-        for key, (name, _) in OPERATIONS.items():
+        for key, (name, _, _) in OPERATIONS.items():
             print(f"{key}. {name}")
         print("0. Exit")
 
@@ -31,10 +36,12 @@ def main():
             print("Invalid choice. Try again.")
             continue
 
-        a = get_number("Enter first number: ")
-        b = get_number("Enter second number: ")
+        _, operation, count = OPERATIONS[choice]
+        numbers = [get_number("Enter first number: ")]
+        if count == 2:
+            numbers.append(get_number("Enter second number: "))
         try:
-            result = OPERATIONS[choice][1](a, b)
+            result = operation(*numbers)
             print(f"Result: {result}")
         except ValueError as error:
             print(f"Error: {error}")
